@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Card Preview</title>
+    <link rel="stylesheet" href="./build/main.css" />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: radial-gradient(circle at top, #e2e8f0, #f8fafc 50%, #ffffff);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="my-custom-react-root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script>
+      window.ReactJSXRuntime = {
+        Fragment: window.React.Fragment,
+        jsx: (type, props, key) => window.React.createElement(type, { ...props, key }),
+        jsxs: (type, props, key) => window.React.createElement(type, { ...props, key }),
+      };
+
+      window.wp = window.wp || {};
+      window.wp.element = {
+        ...window.React,
+        ...window.ReactDOM,
+        createRoot: window.ReactDOM.createRoot,
+        render: window.ReactDOM.render,
+      };
+    </script>
+    <script src="./build/main.js"></script>
+  </body>
+</html>
